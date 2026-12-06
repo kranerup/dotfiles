@@ -1,0 +1,51 @@
+# Alacritty set up to look like urxvt: black on white, urxvt's built-in 16-colour
+# palette (urxvt has no colours in ~/.Xresources, so it uses its compiled-in defaults),
+# same font and size.
+
+[env]
+# Advertise the same colour capabilities urxvt does, so programs pick the same colours:
+# no truecolor (apps otherwise switch to their own 24-bit themes) and a light background.
+COLORTERM = "rxvt-xpm"
+COLORFGBG = "0;default;15"
+
+[font]
+normal = { family = "BitstromWera Nerd Font Mono" }
+# urxvt uses pixelsize=30 on X at native resolution; at niri's 2.25 scale, 10pt ≈ 30px.
+size = 10
+
+[window]
+padding = { x = 2, y = 2 }
+
+[cursor]
+style = { shape = "Block", blinking = "Never" }
+
+[colors]
+draw_bold_text_with_bright_colors = true   # urxvt default (intensityStyles): bold = bright
+
+[colors.primary]
+background = "#ffffff"
+foreground = "#000000"
+
+[colors.cursor]
+cursor = "#cccccc"   # URxvt.cursorColor
+text   = "#000000"   # URxvt.cursorColor2
+
+[colors.normal]
+black   = "#000000"
+red     = "#cd0000"
+green   = "#00cd00"
+yellow  = "#cdcd00"
+blue    = "#0000cd"
+magenta = "#cd00cd"
+cyan    = "#00cdcd"
+white   = "#e5e5e5"
+
+[colors.bright]
+black   = "#4d4d4d"
+red     = "#ff0000"
+green   = "#00ff00"
+yellow  = "#ffff00"
+blue    = "#0000ff"
+magenta = "#ff00ff"
+cyan    = "#00ffff"
+white   = "#ffffff"
