@@ -3,7 +3,9 @@ export LESS='R'
 export GOPATH=$HOME/lib/go
 export PATH=$GOPATH/bin:$HOME/afs/nvim-linux64/bin:$HOME/nvim-linux64/bin:$HOME/bin:$PATH
 export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
-export PATH="/optpa/nvim-linux-x86_64/bin:$PATH"
+# Appended (not prepended): a hung sshfs mount on /optpa must never sit ahead of /usr/bin,
+# or every exec (incl. sshfs's own ssh) blocks on it and the desktop freezes.
+export PATH="$PATH:/optpa/nvim-linux-x86_64/bin"
 export PATH=/opt/bin:$PATH
 export PATH="$HOME/.npm-global/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
@@ -228,7 +230,7 @@ case "$-" in
 
       # set a fancy prompt (non-color, unless we know we "want" color)
       case "$TERM" in
-          xterm-color|*-256color) color_prompt=yes;;
+          xterm-color|*-256color|alacritty) color_prompt=yes;;
       esac
 
       # uncomment for a colored prompt, if the terminal has the capability; turned
@@ -454,7 +456,7 @@ esac
 function notify { tmux new-window whiptail --msgbox DONE 10 30; }
 
 if [[ "$HOSTNAME" == *ThinkPad* ]]; then
-  export QT_SCREEN_SCALE_FACTORS=1.6
+  export QT_SCREEN_SCALE_FACTORS=1.4
 fi
 
 # tmux mouse doesn't work when claude is running the same window
