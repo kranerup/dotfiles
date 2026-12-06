@@ -121,12 +121,14 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   end,
 })
 
+vim.pack.add({"https://github.com/ymic9963/nanos.nvim"})
+
 vim.pack.add({"https://github.com/rebelot/kanagawa.nvim"})
 require("kanagawa").setup({
     -- Replace this with your scheme-specific settings or remove to use the defaults
     -- transparent = true,
     background = {
-        -- light = "lotus",
+        --light = "lotus",
         dark = "wave", -- "wave, dragon"
     },
     colors = {
@@ -191,7 +193,25 @@ if vim.o.diff then
 else
   vim.opt.background = "dark"
   vim.cmd.colorscheme("kanagawa")
+  --vim.opt.background = "light"
+  --vim.cmd.colorscheme("nanos")
 end
+
+-- local schemes = {
+--   dark  = "kanagawa",
+--   light = "nanos",
+-- }
+-- 
+-- local function apply_scheme()
+--   vim.cmd.colorscheme(schemes[vim.o.background])
+-- end
+-- 
+-- vim.api.nvim_create_autocmd("OptionSet", {
+--   pattern  = "background",
+--   callback = apply_scheme,
+-- })
+-- 
+-- apply_scheme()
 
 --
 --
